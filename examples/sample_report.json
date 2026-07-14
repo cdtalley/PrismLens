@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "generated_at": "2026-07-14T22:49:58.334271+00:00",
+    "framework": "prismlens/ragcheck",
+    "demo": true
+  },
+  "summary": {
+    "n_cases": 5,
+    "mean_hallucination_rate": 0.06666666666666667,
+    "median_hallucination_rate": 0.0,
+    "mean_retrieval_precision": 0.8333333333333334,
+    "mean_citation_accuracy": 0.8,
+    "n_with_citations": 5,
+    "n_errors": 0,
+    "worst_cases_by_hallucination": [
+      {
+        "case_id": "sop-hallucination-02",
+        "hallucination_rate": 0.3333333333333333,
+        "unsupported_claims": [
+          "In addition, operators must complete a 40-hour HAZWOPER certification before entering the dispensary, and XR-7 vials must be rinsed with acetone after each weighment."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "sop-storage-01",
+        "hallucination_rate": 0.0,
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "protocol-citation-mismatch-03",
+        "hallucination_rate": 0.0,
+        "unsupported_claims": [],
+        "error": null
+      }
+    ]
+  },
+  "results": [
+    {
+      "case_id": "sop-storage-01",
+      "query": "What is the recommended storage temperature for Compound XR-7?",
+      "claims": [
+        {
+          "claim": "Compound XR-7 should be stored at -20\u00b0C \u00b1 5\u00b0C in a qualified freezer.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c1"
+          ]
+        },
+        {
+          "claim": "Temperature excursions above -15\u00b0C lasting more than 30 minutes must be logged and reported to QA within one business day.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "hallucination_rate": 0.0,
+      "retrieval_precision": 0.6666666666666666,
+      "citation_accuracy": 1.0,
+      "relevant_chunk_ids": [
+        "c1",
+        "c2"
+      ],
+      "citation_verdicts": [
+        {
+          "claim": "Compound XR-7 should be stored at -20\u00b0C \u00b1 5\u00b0C in a qualified freezer.",
+          "cited_chunk_ids": [
+            "c1",
+            "c2"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "Temperature excursions above -15\u00b0C lasting more than 30 minutes must be logged and reported to QA within one business day.",
+          "cited_chunk_ids": [
+            "c1",
+            "c2"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "sop-hallucination-02",
+      "query": "What personal protective equipment is required when weighing Compound XR-7 in the dispensary?",
+      "claims": [
+        {
+          "claim": "When weighing Compound XR-7, operators must wear nitrile gloves, a disposable lab coat, and safety glasses.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "claim": "A fitted respirator is required only if visible dust is generated.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "claim": "In addition, operators must complete a 40-hour HAZWOPER certification before entering the dispensary, and XR-7 vials must be rinsed with acetone after each weighment.",
+          "supported": false,
+          "reasoning": "Claim is not stated in any retrieved chunk.",
+          "supporting_chunk_ids": []
+        }
+      ],
+      "hallucination_rate": 0.3333333333333333,
+      "retrieval_precision": 1.0,
+      "citation_accuracy": 1.0,
+      "relevant_chunk_ids": [
+        "c4",
+        "c5"
+      ],
+      "citation_verdicts": [
+        {
+          "claim": "When weighing Compound XR-7, operators must wear nitrile gloves, a disposable lab coat, and safety glasses.",
+          "cited_chunk_ids": [
+            "c4"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "A fitted respirator is required only if visible dust is generated.",
+          "cited_chunk_ids": [
+            "c4"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "In addition, operators must complete a 40-hour HAZWOPER certification before entering the dispensary, and XR-7 vials must be rinsed with acetone after each weighment.",
+          "cited_chunk_ids": [
+            "c4"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "protocol-citation-mismatch-03",
+      "query": "What is the primary endpoint of Study CT-441?",
+      "claims": [
+        {
+          "claim": "The primary endpoint of Study CT-441 is the change from baseline in HbA1c (%) at Week 24 in the intent-to-treat population.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c6"
+          ]
+        }
+      ],
+      "hallucination_rate": 0.0,
+      "retrieval_precision": 1.0,
+      "citation_accuracy": 0.0,
+      "relevant_chunk_ids": [
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "citation_verdicts": [
+        {
+          "claim": "The primary endpoint of Study CT-441 is the change from baseline in HbA1c (%) at Week 24 in the intent-to-treat population.",
+          "cited_chunk_ids": [
+            "c8"
+          ],
+          "accurate": false,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "sop-stability-04",
+      "query": "How long may opened bottles of Reference Standard RS-12 be used after first opening?",
+      "claims": [
+        {
+          "claim": "Opened bottles of Reference Standard RS-12 may be used for up to 90 days when stored desiccated at 2\u20138\u00b0C with the closure secured.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c9"
+          ]
+        },
+        {
+          "claim": "Record the open date on the label and discard after 90 days or at labeled expiration, whichever is earlier.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c9"
+          ]
+        }
+      ],
+      "hallucination_rate": 0.0,
+      "retrieval_precision": 1.0,
+      "citation_accuracy": 1.0,
+      "relevant_chunk_ids": [
+        "c9",
+        "c10"
+      ],
+      "citation_verdicts": [
+        {
+          "claim": "Opened bottles of Reference Standard RS-12 may be used for up to 90 days when stored desiccated at 2\u20138\u00b0C with the closure secured.",
+          "cited_chunk_ids": [
+            "c9",
+            "c10"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "Record the open date on the label and discard after 90 days or at labeled expiration, whichever is earlier.",
+          "cited_chunk_ids": [
+            "c9",
+            "c10"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "batch-noise-05",
+      "query": "Which assay method is specified for potency of Drug Product DP-9 Lot Release?",
+      "claims": [
+        {
+          "claim": "Lot release potency for Drug Product DP-9 is determined by HPLC method AM-552 with UV detection at 254 nm.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c11"
+          ]
+        },
+        {
+          "claim": "The acceptance criterion is 95.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c11"
+          ]
+        },
+        {
+          "claim": "0\u2013105.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c11"
+          ]
+        },
+        {
+          "claim": "0% of label claim.",
+          "supported": true,
+          "reasoning": "Claim is directly supported by retrieved context.",
+          "supporting_chunk_ids": [
+            "c11"
+          ]
+        }
+      ],
+      "hallucination_rate": 0.0,
+      "retrieval_precision": 0.5,
+      "citation_accuracy": 1.0,
+      "relevant_chunk_ids": [
+        "c11",
+        "c14"
+      ],
+      "citation_verdicts": [
+        {
+          "claim": "Lot release potency for Drug Product DP-9 is determined by HPLC method AM-552 with UV detection at 254 nm.",
+          "cited_chunk_ids": [
+            "c11"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "The acceptance criterion is 95.",
+          "cited_chunk_ids": [
+            "c11"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "0\u2013105.",
+          "cited_chunk_ids": [
+            "c11"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "0% of label claim.",
+          "cited_chunk_ids": [
+            "c11"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

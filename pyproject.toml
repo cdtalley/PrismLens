@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prismlens"
+version = "0.1.0"
+description = "PrismLens (ragcheck): lightweight open-source RAG evaluation — hallucination, retrieval precision, and citation accuracy via LLM-as-judge."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "prismbase.ai", email = "hello@prismbase.ai" },
+]
+keywords = [
+    "rag",
+    "evaluation",
+    "llm-as-judge",
+    "hallucination",
+    "retrieval",
+    "citation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "requests>=2.31",
+    "rich>=13.7",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+ragcheck = "ragcheck.cli:main"
+
+[project.urls]
+Homepage = "https://prismbase.ai"
+Repository = "https://github.com/prismbase/PrismLens"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ragcheck*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
