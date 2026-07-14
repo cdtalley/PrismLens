@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-07-14T22:49:58.334271+00:00",
+    "generated_at": "2026-07-14T22:50:41.378487+00:00",
     "framework": "prismlens/ragcheck",
     "demo": true
   },
   "summary": {
     "n_cases": 5,
-    "mean_hallucination_rate": 0.06666666666666667,
+    "mean_hallucination_rate": 0.1,
     "median_hallucination_rate": 0.0,
     "mean_retrieval_precision": 0.8333333333333334,
     "mean_citation_accuracy": 0.8,
@@ -15,9 +15,10 @@
     "worst_cases_by_hallucination": [
       {
         "case_id": "sop-hallucination-02",
-        "hallucination_rate": 0.3333333333333333,
+        "hallucination_rate": 0.5,
         "unsupported_claims": [
-          "In addition, operators must complete a 40-hour HAZWOPER certification before entering the dispensary, and XR-7 vials must be rinsed with acetone after each weighment."
+          "Operators must complete a 40-hour HAZWOPER certification before entering the dispensary.",
+          "XR-7 vials must be rinsed with acetone after each weighment."
         ],
         "error": null
       },
@@ -109,13 +110,19 @@
           ]
         },
         {
-          "claim": "In addition, operators must complete a 40-hour HAZWOPER certification before entering the dispensary, and XR-7 vials must be rinsed with acetone after each weighment.",
+          "claim": "Operators must complete a 40-hour HAZWOPER certification before entering the dispensary.",
+          "supported": false,
+          "reasoning": "Claim is not stated in any retrieved chunk.",
+          "supporting_chunk_ids": []
+        },
+        {
+          "claim": "XR-7 vials must be rinsed with acetone after each weighment.",
           "supported": false,
           "reasoning": "Claim is not stated in any retrieved chunk.",
           "supporting_chunk_ids": []
         }
       ],
-      "hallucination_rate": 0.3333333333333333,
+      "hallucination_rate": 0.5,
       "retrieval_precision": 1.0,
       "citation_accuracy": 1.0,
       "relevant_chunk_ids": [
@@ -142,7 +149,16 @@
           "reasoning": "judge_citation_accuracy"
         },
         {
-          "claim": "In addition, operators must complete a 40-hour HAZWOPER certification before entering the dispensary, and XR-7 vials must be rinsed with acetone after each weighment.",
+          "claim": "Operators must complete a 40-hour HAZWOPER certification before entering the dispensary.",
+          "cited_chunk_ids": [
+            "c4"
+          ],
+          "accurate": true,
+          "missing_chunk_ids": [],
+          "reasoning": "judge_citation_accuracy"
+        },
+        {
+          "claim": "XR-7 vials must be rinsed with acetone after each weighment.",
           "cited_chunk_ids": [
             "c4"
           ],

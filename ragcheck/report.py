@@ -183,12 +183,33 @@ def generate_markdown_report(
     if summary is None:
         summary = RagEvaluator.aggregate(results)
 
-    worst_ids = {
-        w["case_id"] for w in summary.get("worst_cases_by_hallucination", [])
-    }
-    detail_sections = []
+    flagged_cases: list[dict[str, Any]] = []
+    detail_sections: list[dict[str, Any]] = []
     for r in results:
-        if r.case_id in worst_ids and r.claims:
+        citation_misses = [
+            v
+            for v in r.citation_verdicts
+            if not v.get("accurate", True)
+        ]
+        is_flagged = bool(
+            r.error
+            or r.unsupported_claims
+            or citation_misses
+            or r.hallucination_rate > 0
+        )
+        if not is_flagged:
+            continue
+        flagged_cases.append(
+            {
+                "case_id": r.case_id,
+                "hallucination_rate": r.hallucination_rate,
+                "citation_accuracy": r.citation_accuracy,
+                "error": r.error,
+                "unsupported": [c.claim for c in r.unsupported_claims],
+                "citation_misses": citation_misses,
+            }
+        )
+        if r.claims:
             detail_sections.append(
                 {
                     "case_id": r.case_id,
@@ -196,6 +217,14 @@ def generate_markdown_report(
                     "claims": r.claims,
                 }
             )
+
+    # Worst hallucination first, then citation failures
+    flagged_cases.sort(
+        key=lambda b: (
+            -(b["hallucination_rate"] or 0.0),
+            0 if b["citation_misses"] else 1,
+        )
+    )
 
     cit = summary.get("mean_citation_accuracy")
     citation_headline = _fmt_pct(cit) if cit is not None else "N/A"
@@ -206,6 +235,7 @@ def generate_markdown_report(
         generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         summary=summary,
         results=results,
+        flagged_cases=flagged_cases,
         detail_sections=detail_sections,
         citation_headline=citation_headline,
         fmt_pct=_fmt_pct,

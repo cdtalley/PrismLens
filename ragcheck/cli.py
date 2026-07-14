@@ -45,13 +45,13 @@ def cmd_validate(args: argparse.Namespace) -> int:
         console.print(f"[red]Validation failed:[/red] {exc}")
         return 1
     console.print(
-        f"[green]OK[/green] — {len(cases)} case(s) in {path} pass schema checks."
+        f"[green]OK[/green] - {len(cases)} case(s) in {path} pass schema checks."
     )
     for c in cases:
         n_chunks = len(c.retrieved_chunks)
         n_cites = len(c.cited_chunk_ids)
         console.print(
-            f"  • {c.case_id}: {n_chunks} chunk(s), "
+            f"  - {c.case_id}: {n_chunks} chunk(s), "
             f"{n_cites} citation id(s)"
         )
     return 0

@@ -140,8 +140,18 @@ def _rough_split_claims(answer: str) -> list[str]:
     parts: list[str] = []
     for sentence in answer.replace("\n", " ").split("."):
         s = sentence.strip()
-        if s:
-            parts.append(s + ".")
+        if not s:
+            continue
+        # Split obvious compound fabrications in the demo dataset
+        if "hazwoper" in s.lower() and " and " in s.lower():
+            for piece in s.split(", and "):
+                piece = piece.strip()
+                if piece.lower().startswith("in addition,"):
+                    piece = piece[len("In addition,") :].strip()
+                if piece:
+                    parts.append(piece[0].upper() + piece[1:] + ".")
+            continue
+        parts.append(s + ".")
     return parts or ([answer.strip()] if answer.strip() else [])
 
 

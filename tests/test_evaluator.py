@@ -97,5 +97,6 @@ def test_markdown_report_contains_sections() -> None:
     assert "Flagged Cases" in md
     assert "Acme Bio" in md
     assert "HAZWOPER" in md
+    assert "hallucination" in md.lower()
     report = generate_json_report(results, meta={"client_name": "Acme Bio"})
     assert report["summary"]["n_cases"] == 1
