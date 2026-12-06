@@ -61,3 +61,12 @@ output/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Secrets and local env
+*.pem
+*.key
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
