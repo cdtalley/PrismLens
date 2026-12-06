@@ -69,13 +69,13 @@ Open `examples/sample_report.md` for the audit deliverable.
 
 | Metric                 | Score  |
 |------------------------|--------|
-| Hallucination rate     | 12.5%  |
-| Retrieval precision    | 71.4%  |
+| Hallucination rate     | 10.0%  |
+| Retrieval precision    | 83.3%  |
 | Citation accuracy      | 80.0%  |
 
 ## Flagged Cases
 
-### Case `sop-hallucination-02` — hallucination 40.0%
+### Case `sop-hallucination-02` — hallucination 50.0%
 Unsupported claims:
 - "operators must complete a 40-hour HAZWOPER certification..."
 - "XR-7 vials must be rinsed with acetone after each weighment."
@@ -85,6 +85,49 @@ Citation attached to eligibility criteria for a primary-endpoint claim.
 ```
 
 The markdown report includes methodology in plain language, a per-case table, and claim-level detail for the worst offenders — suitable to forward without manual rewriting.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    IN[("cases.jsonl<br/>query, retrieved chunks,<br/>answer, optional citations")] --> V["ragcheck validate<br/>(models.py schema)"]
+    V --> EV["evaluator.py<br/>ThreadPoolExecutor, 4 workers default"]
+    EV --> CE["Claim extraction judge<br/>answer to atomic claims"]
+    CE --> SJ["Support judge<br/>each claim vs retrieved context"]
+    EV --> RJ["Relevance judge<br/>each chunk vs query"]
+    EV --> CJ["Citation judge<br/>cited chunk vs claim"]
+    SJ & RJ & CJ --> B["backends.py<br/>Ollama / Anthropic / OpenAI-compatible<br/>temperature 0, JSON parse + 1 retry"]
+    SJ --> AGG[Aggregate per case and dataset]
+    RJ --> AGG
+    CJ --> AGG
+    AGG --> R["report.py (Jinja2)"]
+    R --> MD["Markdown audit report"]
+    R --> JS["JSON report"]
+```
+
+## Design decisions & tradeoffs
+
+| Decision | Why | Tradeoff |
+|---|---|---|
+| **Claim-level scoring** (decompose the answer, then judge each claim) | One unsupported sentence in a long answer is exactly what a compliance reviewer needs to see; whole-answer scores hide it. | More judge calls per case, and claim extraction itself can split or merge claims imperfectly. |
+| **Conservative judges, temperature 0** | Unsupported unless the context clearly and directly supports the claim. False alarms are cheaper than missed hallucinations in regulated work. | Can flag paraphrases or inferences a human would accept. |
+| **Context-only grounding; outside knowledge disallowed** | Measures whether the RAG system grounded its answer, not whether the answer happens to be true. | A correct answer that the retriever failed to support still counts as a hallucination, by design. |
+| **Citation accuracy scored only when citations exist** | Avoids penalizing systems that don't emit citations, and avoids a misleading 0%. | Datasets without citations get two metrics, not three. |
+| **Local Ollama first, hosted backends optional** | Free to run, and documents never leave the machine. | Small local judges are noisier than frontier models; judge choice should be held constant across runs you compare. |
+| **Minimal dependencies** (`requests`, `rich`, `jinja2`) | Easy to drop into a client environment or CI. | No built-in dashboard; the deliverable is the Markdown/JSON report. |
+
+## Benchmarks / evaluation
+
+Reproduced on Dec 5, 2026 from a clean clone (Python 3.12):
+
+| Check | Result | Command |
+|---|---|---|
+| Unit tests (judges mock `LLMBackend`) | **21 passed** in about 0.2 s | `pytest -q` |
+| End-to-end offline run on the 5 bundled fictional pharma cases, scripted judge | Hallucination **10.0%** (median 0.0%), retrieval precision **83.3%**, citation accuracy **80.0%**, 0 errors; identical to the committed [`examples/sample_report.json`](examples/sample_report.json) | `python examples/run_example.py --mock` |
+
+The bundled cases are built to trip each metric once: `sop-hallucination-02` contains 2 invented claims (50% of its claims), `protocol-citation-mismatch-03` cites the wrong section (citation accuracy 0%), and `batch-noise-05` retrieves an irrelevant chunk (precision 50%). The offline run proves the pipeline, aggregation and report are correct. It is not a measure of judge accuracy: the scripted backend returns known verdicts. Judge agreement with human labels depends on the model you choose, and is the next thing to measure with a labeled set (`ragcheck run --backend ollama --model llama3.1` or a hosted backend).
 
 ---
 
