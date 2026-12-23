@@ -1,27 +1,6 @@
 # PrismLens
 
-## In plain language
-
-PrismLens (the `ragcheck` package) scores retrieval cases: did the cited chunk support the claim, and did the judge return parseable JSON. The tests here do not call a model. They check the data objects and the JSON parser.
-
-Who it is for: someone adding a retrieval check to a RAG pipeline.
-
-How it works:
-
-1. A case names the question, the retrieved chunks, and the expected support.
-2. A backend would ask a model. The parser accepts the JSON that backend must return.
-3. Unknown backend names are rejected.
-
-Quickstart:
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest -q
-```
-
-Limits: a live judge needs a model endpoint. This quickstart does not claim a hallucination rate.
-
+PrismLens (`ragcheck`) evaluates Retrieval-Augmented Generation systems by checking whether generated answers are grounded in the documents they retrieved. You supply queries, retrieved chunks, and answers; it decomposes each answer into atomic claims and uses an LLM-as-judge to score hallucination rate, retrieval precision, and citation accuracy, then writes a Markdown and JSON audit report. It runs free with local Ollama by default (Anthropic and OpenAI-compatible backends optional) and ships an offline mock path so you can validate the pipeline without a live model.
 
 **Lightweight, open-source RAG evaluation** — score hallucination rate, retrieval precision, and citation accuracy with LLM-as-judge. Built for engineers who need a clear signal on RAG quality, and for teams in regulated domains who must defend retrieval fidelity to compliance stakeholders.
 
