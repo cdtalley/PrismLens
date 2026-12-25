@@ -46,7 +46,7 @@ ragcheck = "ragcheck.cli:main"
 
 [project.urls]
 Homepage = "https://prismbase.ai"
-Repository = "https://github.com/prismbase/PrismLens"
+Repository = "https://github.com/cdtalley/PrismLens"
 
 [tool.setuptools.packages.find]
 where = ["."]
